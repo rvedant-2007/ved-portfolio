@@ -9,7 +9,7 @@ export const siteConfig = {
   location: 'Tamil Nadu, India',
   availabilityText: 'Available for freelance work',
   navAvailabilityText: 'Available for work',
-  siteUrl: '', // e.g. 'https://ved.dev' — used for canonical URL once deployed
+  siteUrl: 'https://vethanthavel.vercel.app/',
   githubUrl: 'https://github.com/rvedant-2007',
 
   contact: {

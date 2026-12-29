@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Update with your final domain once deployed:
-# Sitemap: https://yourdomain.com/sitemap.xml
+Sitemap: https://vethanthavel.vercel.app/sitemap.xml
