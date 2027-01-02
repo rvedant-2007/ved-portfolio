@@ -1,11 +1,10 @@
 import { useRef } from 'react';
-import { ArrowDownRight, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import { gsap } from '../animations/gsapConfig';
-import MagneticButton from '../components/MagneticButton';
 import { siteConfig } from '../config/siteConfig';
 
-export default function Hero({ ready = true }) {
+export default function Hero({ ready = true, onNavigate }) {
   const sectionRef = useRef(null);
   const hasPlayedRef = useRef(false);
 
@@ -20,39 +19,19 @@ export default function Hero({ ready = true }) {
         const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
         tl.fromTo(
-          '.hero-availability, .hero-intro',
+          '.hero-line-inner',
+          { yPercent: 112 },
+          {
+            yPercent: 0,
+            duration: 0.85,
+            stagger: 0.1,
+          }
+        ).fromTo(
+          '.hero-fade-in',
           { y: 16, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.65, stagger: 0.08 }
-        )
-          .fromTo(
-            '.hero-line-inner',
-            { yPercent: 112 },
-            {
-              yPercent: 0,
-              duration: 0.95,
-              stagger: 0.12,
-              ease: 'power4.out',
-            },
-            '-=0.35'
-          )
-          .fromTo(
-            '.hero-copy',
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.7 },
-            '-=0.52'
-          )
-          .fromTo(
-            '.hero-cta-item',
-            { y: 16, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.6, stagger: 0.09 },
-            '-=0.45'
-          )
-          .fromTo(
-            '.hero-meta',
-            { y: 12, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.55, stagger: 0.06 },
-            '-=0.38'
-          );
+          { y: 0, opacity: 1, duration: 0.62, stagger: 0.08 },
+          '-=0.42'
+        );
       });
 
       return () => mm.revert();
@@ -64,45 +43,25 @@ export default function Hero({ ready = true }) {
     <section
       id="top"
       ref={sectionRef}
-      className="relative flex min-h-[100svh] flex-col justify-between bg-bg pt-8 pb-24 sm:pt-10 sm:pb-28"
+      className="warm-ambient-hero relative flex h-[100svh] min-h-[560px] flex-col justify-between overflow-hidden bg-bg pt-20 pb-6 md:pt-24 md:pb-8"
     >
-      {/* Subtle architectural edge frame — quiet editorial framing, zero clutter */}
-      <div
-        className="pointer-events-none absolute inset-x-[clamp(1rem,3vw,2.5rem)] top-5 bottom-22 hidden border-x border-t border-rule/55 md:block"
-        aria-hidden="true"
-      />
-
-      {/* Minimal top corner index markers */}
-      <div className="site-container relative z-10 flex items-center justify-between text-xs font-medium text-muted">
-        <span className="hero-meta font-semibold tracking-tight text-ink">
-          {siteConfig.preferredName}
-          <span className="text-accent">.</span>
-        </span>
-        <span
-          className="hero-availability inline-flex items-center gap-2 tracking-wide"
+      {/* Centered Hero Content — sized to fit cleanly inside 100svh without scrolling */}
+      <div className="site-container my-auto flex flex-col items-center text-center">
+        <p
+          className="hero-fade-in mb-4 inline-flex items-center gap-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-accent-text md:mb-5"
           style={ready ? undefined : { opacity: 0 }}
         >
           <span className="availability-dot" aria-hidden="true" />
           <span>{siteConfig.availabilityText}</span>
-        </span>
-      </div>
-
-      {/* Centered typography-driven composition */}
-      <div className="site-container relative z-10 my-auto flex flex-col items-center py-8 text-center md:py-10">
-        <p
-          className="hero-intro mb-5 text-sm font-medium tracking-[-0.01em] text-muted md:mb-6 md:text-base"
-          style={ready ? undefined : { opacity: 0 }}
-        >
-          Hey, I&apos;m {siteConfig.fullName}.
         </p>
 
-        <h1 className="max-w-[16ch] text-[clamp(3.1rem,9vw,8.75rem)] font-semibold leading-[0.96] tracking-[-0.044em] text-ink sm:max-w-none">
+        <h1 className="font-display-tight text-[clamp(3.1rem,8.4vw,6.85rem)] font-bold leading-[0.9] text-ink">
           <span className="line-mask">
             <span
               className="line-mask-inner hero-line-inner"
               style={ready ? undefined : { transform: 'translateY(112%)' }}
             >
-              Good websites.
+              FRONTEND DEVELOPER
             </span>
           </span>
           <span className="line-mask">
@@ -110,71 +69,81 @@ export default function Hero({ ready = true }) {
               className="line-mask-inner hero-line-inner"
               style={ready ? undefined : { transform: 'translateY(112%)' }}
             >
-              Better experiences.
+              CREATIVE BUILDER
+            </span>
+          </span>
+          <span className="line-mask">
+            <span
+              className="line-mask-inner hero-line-inner text-accent-text"
+              style={ready ? undefined : { transform: 'translateY(112%)' }}
+            >
+              WEB EXPERIENCES
             </span>
           </span>
         </h1>
 
         <p
-          className="hero-copy mt-7 max-w-[54ch] text-base leading-[1.65] text-muted md:mt-9 md:text-lg"
+          className="hero-fade-in mt-5 max-w-[50ch] text-[0.98rem] leading-[1.65] text-body md:mt-6 md:text-[1.08rem]"
           style={ready ? undefined : { opacity: 0 }}
         >
-          Independent frontend developer building thoughtful, interactive websites for businesses,
-          brands and people.
+          Hey, I&apos;m {siteConfig.preferredName} — an independent frontend developer crafting
+          fast, responsive, and dependable websites for businesses and brands.
         </p>
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-6 md:mt-11">
-          <div className="hero-cta-item" style={ready ? undefined : { opacity: 0 }}>
-            <MagneticButton
-              href="#contact"
-              className="rounded-[4px] bg-ink px-7 py-3.5 text-sm font-medium text-bg transition-colors duration-200 hover:bg-accent-text"
-              icon={<ArrowRight size={16} strokeWidth={1.75} />}
-            >
-              Let&apos;s work together
-            </MagneticButton>
-          </div>
-
+        <div
+          className="hero-fade-in mt-7 flex flex-wrap items-center justify-center gap-5 md:mt-8"
+          style={ready ? undefined : { opacity: 0 }}
+        >
           <a
-            href="#work"
-            className="hero-cta-item editorial-link-underline group text-sm font-medium text-ink"
-            style={ready ? undefined : { opacity: 0 }}
+            href="/work"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/work', null);
+            }}
+            className="magnetic-btn group inline-flex items-center gap-2.5 rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-bg transition-colors duration-200 hover:bg-accent-text"
           >
-            <span>Explore my work</span>
-            <ArrowDownRight
+            <span className="btn-roll-mask">
+              <span className="btn-roll-inner">
+                <span>Explore work</span>
+                <span aria-hidden="true">Explore work</span>
+              </span>
+            </span>
+            <ArrowRight
               size={15}
-              strokeWidth={1.75}
-              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+              strokeWidth={2}
+              className="transition-transform duration-200 group-hover:translate-x-1"
               aria-hidden="true"
             />
+          </a>
+
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/', 'contact');
+            }}
+            className="editorial-link-underline text-sm font-semibold text-ink"
+          >
+            Say hello
           </a>
         </div>
       </div>
 
-      {/* Bottom metadata row above floating dock */}
-      <div className="site-container relative z-10">
-        <div className="grid grid-cols-1 items-end gap-3 border-t border-rule pt-4 text-xs font-medium text-muted sm:grid-cols-3">
-          <p
-            className="hero-meta text-center sm:text-left"
-            style={ready ? undefined : { opacity: 0 }}
-          >
-            Based in {siteConfig.location}
-          </p>
-
-          <div
-            className="hero-meta hidden flex-col items-center gap-2 sm:flex"
-            aria-hidden="true"
-            style={ready ? undefined : { opacity: 0 }}
-          >
-            <span className="scroll-indicator-line" />
-          </div>
-
-          <p
-            className="hero-meta text-center sm:text-right"
-            style={ready ? undefined : { opacity: 0 }}
-          >
-            Design · Development · Interaction
-          </p>
-        </div>
+      {/* Bottom metadata bar — stays visible inside viewport */}
+      <div
+        className="hero-fade-in site-container flex shrink-0 items-center justify-between border-t border-rule/70 pt-4 text-xs font-medium text-muted"
+        style={ready ? undefined : { opacity: 0 }}
+      >
+        <a
+          href={siteConfig.contact.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="editorial-link text-body hover:text-accent-text"
+        >
+          {siteConfig.contact.instagramHandle}
+        </a>
+        <span className="hidden sm:inline">{siteConfig.location}</span>
+        <span>Scroll down to explore</span>
       </div>
     </section>
   );

@@ -119,7 +119,7 @@ export default function Preloader({ onHeroStart, onComplete }) {
     );
 
     // Ensure the logo reveal is readable even when assets are cached locally
-    const minBeat = new Promise((resolve) => setTimeout(resolve, 520));
+    const minBeat = new Promise((resolve) => setTimeout(resolve, 360));
     const assetsReady = preloadEssentialAssets({
       timeoutMs: 4500,
       onProgress: (ratio) => {
@@ -159,10 +159,10 @@ export default function Preloader({ onHeroStart, onComplete }) {
       <div className="overflow-hidden px-4 pb-2">
         <span
           ref={logoRef}
-          className="block text-[clamp(3.25rem,8vw,6.25rem)] font-semibold leading-none tracking-[-0.045em]"
+          className="font-display block text-[clamp(3.6rem,9vw,7rem)] font-bold leading-none tracking-[-0.02em]"
           style={{ transform: 'translateY(112%)' }}
         >
-          Ved<span className="text-accent">.</span>
+          VED<span className="text-accent">.</span>
         </span>
       </div>
 

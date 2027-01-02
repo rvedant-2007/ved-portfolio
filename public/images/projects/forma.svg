@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" fill="none">
+  <rect width="1280" height="800" fill="#EFE7DA"/>
+  <rect x="64" y="64" width="1152" height="672" rx="12" fill="#F8F3EB" stroke="#DCD0BE" stroke-width="2"/>
+
+  <!-- Subtle architectural interior composition -->
+  <rect x="112" y="112" width="1056" height="576" rx="6" fill="#F3ECE1"/>
+  <path d="M112 520H1168" stroke="#D4C5B0" stroke-width="2"/>
+
+  <!-- Arch doorway -->
+  <path d="M770 520V310C770 227.157 837.157 160 920 160C1002.84 160 1070 227.157 1070 310V520" fill="#E3D5C1"/>
+  <path d="M810 520V316C810 255.249 859.249 206 920 206C980.751 206 1030 255.249 1030 316V520" fill="#EFE7DA"/>
+
+  <!-- Warm sunbeam circle -->
+  <circle cx="920" cy="325" r="76" fill="#C45D3E" fill-opacity="0.18"/>
+  <circle cx="920" cy="325" r="44" fill="#C45D3E" fill-opacity="0.28"/>
+
+  <!-- Minimal furniture silhouette -->
+  <rect x="680" y="476" width="210" height="44" rx="8" fill="#5B534B" fill-opacity="0.22"/>
+  <rect x="706" y="446" width="158" height="34" rx="12" fill="#C45D3E" fill-opacity="0.34"/>
+  <rect x="716" y="520" width="10" height="22" rx="2" fill="#5B534B" fill-opacity="0.28"/>
+  <rect x="854" y="520" width="10" height="22" rx="2" fill="#5B534B" fill-opacity="0.28"/>
+
+  <!-- Left editorial typography -->
+  <text x="168" y="238" fill="#A1472C" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="4">INTERIOR DESIGN CONCEPT</text>
+  <text x="164" y="378" fill="#1E1B18" font-family="Georgia, 'Times New Roman', serif" font-size="132" font-weight="500" letter-spacing="-3">Forma</text>
+  <line x1="168" y1="422" x2="360" y2="422" stroke="#C45D3E" stroke-width="3"/>
+  <text x="168" y="470" fill="#5B534B" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="400">Warm minimalism, calm proportions,</text>
+  <text x="168" y="508" fill="#5B534B" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="400">and quiet architectural spaces.</text>
+
+  <text x="168" y="618" fill="#7D746A" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="500" letter-spacing="2">FORMA-INTERIOR-CONCEPT.VERCEL.APP</text>
+  <text x="1078" y="618" text-anchor="end" fill="#A1472C" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" letter-spacing="2">2026</text>
+</svg>

@@ -2,17 +2,16 @@ import { useEffect } from 'react';
 import { gsap, ScrollTrigger, SplitText } from './gsapConfig';
 
 /**
- * Scroll-driven word color reveal (Marcus Lorenzet inspired).
- * Progressively transitions each word from a readable muted color to the full
- * primary text color, synchronized with scroll via ScrollTrigger scrub.
- * Reverses smoothly when scrolling upward.
+ * Scroll-driven word opacity reveal.
+ * Preserves existing semantic text colors (including accent highlights) while
+ * smoothly illuminating each word as the user scrolls through the statement.
  */
 export function useScrollWordReveal(
   scopeRef,
   selector,
   {
-    fromColor = '#A3A096',
-    toColor = '#292B28',
+    fromOpacity = 0.24,
+    toOpacity = 1,
     start = 'top 84%',
     end = 'bottom 58%',
   } = {}
@@ -38,17 +37,17 @@ export function useScrollWordReveal(
           });
           splits.push(split);
 
-          gsap.set(split.words, { color: fromColor });
+          gsap.set(split.words, { opacity: fromOpacity });
 
           const tween = gsap.to(split.words, {
-            color: toColor,
+            opacity: toOpacity,
             ease: 'none',
             stagger: 0.08,
             scrollTrigger: {
               trigger: el,
               start,
               end,
-              scrub: 0.5,
+              scrub: 0.45,
               invalidateOnRefresh: true,
             },
           });
@@ -74,5 +73,5 @@ export function useScrollWordReveal(
       splits.forEach((split) => split.revert());
       mm.revert();
     };
-  }, [scopeRef, selector, fromColor, toColor, start, end]);
+  }, [scopeRef, selector, fromOpacity, toOpacity, start, end]);
 }
